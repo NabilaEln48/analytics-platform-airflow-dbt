@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      ANALYTICS_DB_PATH: /app/data/analytics.db
+    volumes:
+      - analytics-data:/app/data
+
+  # Optional warehouse for running the dbt project against Postgres.
+  # Start with: docker compose --profile warehouse up
+  warehouse:
+    image: postgres:16-alpine
+    profiles: ["warehouse"]
+    environment:
+      POSTGRES_USER: analytics
+      POSTGRES_PASSWORD: analytics
+      POSTGRES_DB: analytics
+    ports:
+      - "5432:5432"
+    volumes:
+      - warehouse-data:/var/lib/postgresql/data
+
+volumes:
+  analytics-data:
+  warehouse-data:
