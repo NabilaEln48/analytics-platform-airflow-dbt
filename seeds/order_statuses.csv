@@ -1,0 +1,7 @@
+status,is_revenue,description
+placed,false,Order created but not yet paid
+paid,true,Payment captured
+shipped,true,Order handed to carrier
+delivered,true,Order received by customer
+cancelled,false,Order cancelled before fulfilment
+refunded,false,Payment returned to customer
