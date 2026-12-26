@@ -1,0 +1,16 @@
+# Copy to profiles.yml (gitignored) or ~/.dbt/profiles.yml and fill in.
+# The local FastAPI app does not need this: it runs the same models on
+# SQLite. This profile is for running the dbt project against a real
+# warehouse in deployment.
+analytics_platform:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('WAREHOUSE_HOST', 'localhost') }}"
+      port: 5432
+      user: "{{ env_var('WAREHOUSE_USER', 'analytics') }}"
+      password: "{{ env_var('WAREHOUSE_PASSWORD', '') }}"
+      dbname: "{{ env_var('WAREHOUSE_DB', 'analytics') }}"
+      schema: analytics
+      threads: 4
