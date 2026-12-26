@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: One row per customer with RFM-style frequency/recency/monetary and segment.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: email
+        tests: [not_null]
+      - name: segment
+        tests:
+          - accepted_values:
+              values: ['champion', 'loyal', 'new', 'no_purchase', 'other']
+  - name: dim_products
+    description: One row per product with units sold and recognised revenue.
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+  - name: fct_orders
+    description: One row per order; is_revenue marks paid/shipped/delivered orders.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['placed', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']
+      - name: order_date
+        tests: [not_null]
+  - name: fct_daily_revenue
+    description: Daily recognised revenue aggregated from fct_orders.
+    columns:
+      - name: order_date
+        tests: [unique, not_null]
